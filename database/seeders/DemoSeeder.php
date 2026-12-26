@@ -50,6 +50,13 @@ class DemoSeeder extends Seeder
             ]
         );
 
+        // Link teacher to Mathematics subject
+        $mathSubject = Subject::where('name', 'Mathematics')->first();
+        if ($mathSubject) {
+            $teacherRecord = Teacher::where('user_id', $teacherUser->id)->first();
+            $teacherRecord->subjects()->attach($mathSubject->id);
+        }
+
         // 3. Students: both in Primary Grade 1
         $grade1 = Grade::where('grade_number', 1)->first();
 

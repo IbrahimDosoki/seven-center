@@ -26,6 +26,8 @@ class ProfileUpdateRequest extends FormRequest
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
             ],
+            // Role is intentionally excluded from mass assignment.
+            // Users must never be able to change their own role through profile updates.
         ];
     }
 }

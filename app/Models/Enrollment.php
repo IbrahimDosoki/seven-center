@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -45,5 +46,33 @@ class Enrollment extends Model
     public function attendance(): HasMany
     {
         return $this->hasMany(Attendance::class);
+    }
+
+    /**
+     * Scope: only enrollments visible to the given user.
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        if ($user->isAdmin() || $user->isAssistant()) {
+            return $query;
+        }
+
+        if ($user->isStudent()) {
+            return $query->where('student_id', optional($user->student)->id);
+        }
+
+        if ($user->isTeacher()) {
+            $teacher = $user->teacher;
+
+            if (! $teacher) {
+                return $query->whereRaw('1 = 0');
+            }
+
+            $subjectIds = $teacher->subjects()->pluck('subjects.id');
+
+            return $query->whereIn('subject_id', $subjectIds);
+        }
+
+        return $query->whereRaw('1 = 0');
     }
 }

@@ -120,12 +120,14 @@ database/migrations/              # Role, students, teachers, subjects, levels, 
 | Database: models & relationships | Completed |
 | Database: factories | Completed |
 | Database: seeders (master data + demo) | Completed |
-| Arabic/RTL localization | Pending (user will do at end) |
+| Roles & Permissions (native Gates/Policies, CheckRole middleware) | Completed |
+| Phase 6: Controller Authorization (`TeacherController`, `StudentController`, `AssistantController` with `$this->authorize()` CRUD) | Completed |
+| Arabic/RTL localization | Pending (user will do at end themselves) |
 | Dark mode | Not planned (user explicitly declined) |
 
 ## Current Task
 
-UI polish on `resources/views/welcome.blade.php` is complete (landing container width/alignment/spacing + `landing-foot` auth prompt). Database seeding is complete: Levels (3), Subjects (32), Grades (12), Terms (24), plus demo data (1 admin, 1 teacher, 2 students, 12 enrollments). No active task pending — await user direction.
+No active task pending — Phase 6 (Controller Authorization) is complete. Next planned phase: Phase 7 (Blade Authorization `@can`/`@cannot` in dashboard views).
 
 ## Rules for Future Sessions
 
