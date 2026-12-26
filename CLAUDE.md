@@ -115,13 +115,17 @@ database/migrations/              # Role, students, teachers, subjects, levels, 
 | Laravel Breeze installation | Completed |
 | Auth view customization | Completed |
 | Root landing page (`/`) | Completed |
-| UI polish pass (branding + spacing) | In Progress |
+| UI polish pass (branding + spacing) | Completed |
+| Database: migrations | Completed |
+| Database: models & relationships | Completed |
+| Database: factories | Completed |
+| Database: seeders (master data + demo) | Completed |
 | Arabic/RTL localization | Pending (user will do at end) |
 | Dark mode | Not planned (user explicitly declined) |
 
 ## Current Task
 
-Applying final UI polish to `resources/views/welcome.blade.php`: refine main page container width/alignment/spacing and elevate the auth prompt line (`landing-foot`) with better visual hierarchy, spacing, typography, and subtle link styling. Strictly no redesign, no dark mode, keep brand as SEVEN CENTER, do not modify auth logic/routes/migrations/internal identifiers, do not create documentation files.
+UI polish on `resources/views/welcome.blade.php` is complete (landing container width/alignment/spacing + `landing-foot` auth prompt). Database seeding is complete: Levels (3), Subjects (32), Grades (12), Terms (24), plus demo data (1 admin, 1 teacher, 2 students, 12 enrollments). No active task pending — await user direction.
 
 ## Rules for Future Sessions
 

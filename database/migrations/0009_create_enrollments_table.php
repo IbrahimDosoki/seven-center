@@ -26,8 +26,9 @@ return new class extends Migration
 
             $table->timestamps();
 
-            // Ensure a student has only one active enrollment at a time
-            $table->unique(['student_id', 'status'], 'unique_active_enrollment_per_student');
+            // A student may enroll in many subjects per grade/term, but only once per
+            // (student, grade, term, subject) combination.
+            $table->unique(['student_id', 'grade_id', 'term_id', 'subject_id'], 'unique_student_grade_term_subject');
         });
     }
 
